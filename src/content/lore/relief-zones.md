@@ -6,6 +6,8 @@ summary: Shade sheets, water, a fan run off a battery, and five people kneeling 
 order: 14
 related: [cooling-suits, kishanganj, the-collapse, the-resistance]
 mapZone: relief-zones
+image: ../../assets/lore/relief-zones.webp
+imageAlt: "Five people in pale heat gear crouch on cracked stone, holding up a shade sheet, giving an old man water and cooling him with a battery fan."
 ---
 
 Emergency cooling shelters are mandatory for survival in a Category 2 zone. What

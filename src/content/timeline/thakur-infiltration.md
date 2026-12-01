@@ -4,6 +4,8 @@ yearLabel: "2075"
 title: The infiltration of Thakur GreenWorks
 summary: Sunil leads it, Aasma and Satish support it, and the internal documents go out to external servers. The second disclosure, and this time nobody is wearing a cape.
 related: [thakur-greenworks, aasma, waste-to-energy, the-resistance]
+image: ../../assets/timeline/thakur-infiltration.webp
+imageAlt: "Three people crouch by a factory fence at night around an open laptop, smoking chimneys and floodlights behind them."
 ---
 
 An undercover journalist, a girl with no Obedience Index, and a field operative.

@@ -5,6 +5,8 @@ designation: Abandoned Policy Guideline | Shelved as "Too Unstable"
 summary: A standard for machine decision-making that tried to build in ambiguity tolerance and moral pluralism. Governments shelved it. Meera kept working on it anyway.
 order: 6
 related: [p-ai, meera, kishore-mehta, p-a-i]
+image: ../../assets/lore/quantum-ethics.webp
+imageAlt: "A woman in a white coat writes late at a desk lit by a lantern, papers, a teacup and stacks of books around her and a city at dusk outside the window."
 ---
 
 Introduced in the late 2050s, as part of a global effort to align machine logic

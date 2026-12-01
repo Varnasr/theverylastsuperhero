@@ -147,7 +147,7 @@ const reading = defineCollection({
 
 const timeline = defineCollection({
   loader: glob({ base: './src/content/timeline', pattern: '**/*.md' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     /** Numeric year used for sorting. For ranges, use the first year. */
     year: z.number(),
     /** Displayed label, which may be a range such as "2040s–2050s". */
@@ -157,6 +157,8 @@ const timeline = defineCollection({
     /** Redacted events render with the archive's corruption treatment. */
     classified: z.boolean().default(false),
     related: z.array(reference('lore')).default([]),
+    image: image().optional(),
+    imageAlt: z.string().optional(),
   }),
 });
 

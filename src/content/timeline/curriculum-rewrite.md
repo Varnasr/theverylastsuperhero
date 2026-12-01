@@ -4,6 +4,8 @@ yearLabel: "2061"
 title: The National Curriculum is regenerated
 summary: Chapters covering 2055 to 2060 are revised for accuracy. Unauthorised records held by individual educators are to be surrendered. The notice is not repeated.
 related: [indigenous-knowledge-systems, the-disclosures-era, p-a-i]
+image: ../../assets/timeline/curriculum-rewrite.webp
+imageAlt: "An elderly teacher at her door hands a bundle of handwritten notes to a young clerk holding a tablet, a notice pinned beside the door."
 ---
 
 Science was already under siege. Public universities had been pushed onto a
