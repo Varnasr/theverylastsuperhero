@@ -124,8 +124,12 @@ function chromiumPath() {
   const base = process.env.PLAYWRIGHT_BROWSERS_PATH;
   if (!base || !existsSync(base)) { return undefined; }
   for (const name of require('node:fs').readdirSync(base)) {
-    const candidate = path.join(base, name, 'chrome-linux', 'chrome');
-    if (name.startsWith('chromium-') && existsSync(candidate)) { return candidate; }
+    if (!name.startsWith('chromium-')) { continue; }
+    // Playwright moved the binary from chrome-linux to chrome-linux64 in 2026.
+    for (const dir of ['chrome-linux64', 'chrome-linux']) {
+      const candidate = path.join(base, name, dir, 'chrome');
+      if (existsSync(candidate)) { return candidate; }
+    }
   }
   return undefined;
 }

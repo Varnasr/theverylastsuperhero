@@ -136,6 +136,19 @@ Astro moved again on 2026-10-19, 7.3.3 to 7.4.0, a minor release, with
 `z.string().url()` are deprecated, and clearing them with four explicit
 `is:inline` data scripts took `astro check` from 110 hints to 1.
 
+On 2026-12-01 Astro went to 7.4.13, with `@astrojs/sitemap` 3.7.6,
+`@astrojs/check` 0.9.12, `sharp` 0.35.6, `axe-core` 4.14.1 and
+`playwright-core` 1.65.1, all within their minor versions. Playwright now
+installs Chromium under `chrome-linux64`, so `scripts/axe.mjs` and
+`scripts/make-og-book.mjs` look there as well as in `chrome-linux`.
+
+`src/assets/cover.jpg` is StoryWell's print-checked cover of 24 November 2026
+(`images/uploads/the-very-last-superhero.jpg` in that repository), scaled to
+1200x1600. The file it replaced was 392px wide, so the 600px copy that the
+home page's structured data names (`getImage` in `index.astro`) was upscaled,
+and it carried the publisher badge from before the print check. After changing the cover, run
+`node scripts/make-og-book.mjs` and commit `public/og-book.jpg`.
+
 TypeScript is deliberately held at 5.x. Version 7 is the Go rewrite, and
 `@astrojs/check` has not been verified against it here.
 
