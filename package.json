@@ -17,14 +17,14 @@
     "deploy": "bash scripts/deploy-netlify.sh"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.4.7",
-    "sharp": "^0.35.4",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13",
+    "sharp": "^0.35.6",
     "typescript": "^5.8.3"
   },
   "devDependencies": {
-    "axe-core": "^4.14.0",
-    "playwright-core": "^1.64.1"
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.65.1"
   }
 }

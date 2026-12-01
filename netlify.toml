@@ -18,6 +18,27 @@
   status = 301
   force = true
 
+# Readers arrive at /lore1.html, /lore2.html and /lore3.html (11 visits from
+# 19 to 29 November 2026), which no page here has ever had at this host and
+# which answered 404. They go to the lore index.
+[[redirects]]
+  from = "/lore1.html"
+  to = "/lore/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lore2.html"
+  to = "/lore/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lore3.html"
+  to = "/lore/"
+  status = 301
+  force = true
+
 # Astro emits directory-style URLs, so /lore and /lore/ are the same page.
 [[redirects]]
   from = "/index.html"

@@ -29,8 +29,11 @@ async function findChrome() {
   const base = process.env.PLAYWRIGHT_BROWSERS_PATH || '/opt/pw-browsers';
   for (const d of (await readdir(base)).sort().reverse()) {
     if (!d.startsWith('chromium-')) continue;
-    const p = path.join(base, d, 'chrome-linux', 'chrome');
-    if (existsSync(p)) return p;
+    // Playwright moved the binary from chrome-linux to chrome-linux64 in 2026.
+    for (const dir of ['chrome-linux64', 'chrome-linux']) {
+      const p = path.join(base, d, dir, 'chrome');
+      if (existsSync(p)) return p;
+    }
   }
   throw new Error('No Chromium found. Set CHROME.');
 }
