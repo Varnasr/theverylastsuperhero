@@ -5,6 +5,8 @@ designation: Hyperloop | Maglev
 summary: Delhi to Kolkata in six hours, on journey times that showed as impossible a decade ago. Trains become places to think things out.
 order: 16
 related: [serenity-junction, kishanganj, sumati]
+image: ../../assets/lore/hyper-express.webp
+imageAlt: "A woman in a train seat rests her chin on her hand and looks out of the window at flooded fields and brick kilns as the Hyper Express crosses the plain."
 ---
 
 The air buzzes with the electric hum of the maglev tracks below, and beneath the

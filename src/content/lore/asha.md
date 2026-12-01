@@ -5,6 +5,8 @@ designation: Prototype | Decommissioned
 summary: An early state-designed hero who rerouted monsoon floods without state permission. She was decommissioned for it. Her name means hope, which the archive notes without comment.
 order: 24
 related: [prahlad, vikram-malhotra, delhi-climate-brigade]
+image: ../../assets/lore/asha.webp
+imageAlt: "A woman in a grey state-issue suit stands on a flooded embankment at dusk, arms raised, turning a wall of floodwater away from a village of tin roofs while two officials watch from a jeep."
 ---
 
 An earlier prototype, from before obedience was engineered in properly.

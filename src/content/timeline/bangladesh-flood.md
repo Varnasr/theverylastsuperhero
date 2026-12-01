@@ -4,6 +4,8 @@ yearLabel: "2055"
 title: The great Bangladesh flood
 summary: The Teesta turns eastern India into a marshy wasteland. Captain Indra single-handedly evacuates thousands, and becomes a national figure.
 related: [captain-indra, the-collapse, cooling-suits, the-disclosures-era]
+image: ../../assets/timeline/bangladesh-flood.webp
+imageAlt: "A caped hero wades through brown floodwater carrying children, boats and people on rooftops behind him and a photographer on a raft taking his picture."
 ---
 
 This is the event that made the case for heroes, and it is worth being precise

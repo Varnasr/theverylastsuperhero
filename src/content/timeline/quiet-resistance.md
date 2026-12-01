@@ -4,6 +4,8 @@ yearLabel: "2076 →"
 title: The resurgence of quiet resistance
 summary: Ordinary children, animals and archivists begin again, with no capes, no sponsors and nobody recording that it has started.
 related: [sumati, aasma, buddy, chandra, the-resistance, the-firebird]
+image: ../../assets/timeline/quiet-resistance.webp
+imageAlt: "A girl, a dog and an old man carrying books walk past a wall with a charcoal drawing of a bird, a crow on a wire above them, at dawn."
 ---
 
 There is no founding.

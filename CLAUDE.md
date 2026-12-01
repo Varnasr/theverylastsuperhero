@@ -3,7 +3,7 @@
 Shared engineering standard: @.claude/engineering-standards.md. It applies to all work in this repository. This file adds what is specific to the project, and wins where the two disagree.
 
 Companion site for *The Very Last Superhero*, at postheroic.world. Astro, static
-output, deployed on Netlify. 105 pages, 90 tracked images.
+output, deployed on Netlify. 105 pages, 111 tracked images.
 
 ## Commands
 
@@ -151,6 +151,26 @@ and it carried the publisher badge from before the print check. After changing t
 
 TypeScript is deliberately held at 5.x. Version 7 is the Go rewrite, and
 `@astrojs/check` has not been verified against it here.
+
+## Pictures made in Canva (December 2026)
+
+On 1 December 2026 the owner asked for pictures on every timeline entry and on
+the lore entries that had none. They were generated with Canva's image tool
+from prompts written from each entry's own text, in the same AI-generated
+arrangement the Illustrations and About pages already describe. Timeline
+entries take an optional `image` and `imageAlt` (`src/assets/timeline/`),
+drawn under the summary. `relief-zones.webp` was already in `src/assets/lore`
+and unused; it is now on its lore page.
+
+Two traps in getting them out of Canva. The image tool hands back only a
+199px preview, so each picture was placed on a 1400x1050 page with
+`create-design` and exported. That step is itself generative and changed
+pictures it was told to leave alone: it wrote an invented quotation onto a
+page, an advertising poster into the metro scene and a word onto the Okhla
+wall, and once returned a blank page. Compare every export against its
+preview before using it. And the generator drew maps of India twice, which
+were regenerated without them, because a drawn map of India rarely carries the
+official boundaries.
 
 ## Writing standards
 

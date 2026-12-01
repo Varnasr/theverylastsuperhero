@@ -4,6 +4,8 @@ yearLabel: "2075"
 title: The memory systems wake
 summary: p.ai and the Treasure Room come back on. Moral reconstruction begins from fragments, because there is no restored archive.
 related: [p-ai, the-treasure-room, salt-lamps, kishore-mehta]
+image: ../../assets/timeline/memory-systems-wake.webp
+imageAlt: "Old server racks in a ruined underground vault light up with green circuits while photographs, a child's drawing and a handwritten note float in the air around them."
 ---
 
 A node wakes quietly. Lines of light trace long-forgotten

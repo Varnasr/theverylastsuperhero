@@ -1,5 +1,6 @@
 ---
 import { getCollection, getEntries, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SecondEdition from '../components/SecondEdition.astro';
 
@@ -47,6 +48,16 @@ const withLinks = await Promise.all(
               </p>
               <h2>{event.data.title}</h2>
               <p class="event__summary">{event.data.summary}</p>
+              {event.data.image && (
+                <Image
+                  class="event__image"
+                  src={event.data.image}
+                  alt={event.data.imageAlt ?? ''}
+                  widths={[400, 700, 1000]}
+                  sizes="(max-width: 48rem) 100vw, 40rem"
+                  loading="lazy"
+                />
+              )}
               <div class="event__body prose">
                 <Body />
               </div>
@@ -72,6 +83,14 @@ const withLinks = await Promise.all(
 <style>
   .event__summary {
     color: var(--text);
+  }
+
+  .event__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-block-start: var(--space-s);
+    border-radius: var(--radius-s);
   }
 
   /* Present only on events that carry more than a summary line. */
