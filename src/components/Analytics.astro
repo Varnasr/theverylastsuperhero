@@ -25,6 +25,8 @@ const endpoint = `${supabaseUrl}/rest/v1/postheroic_events`;
       (function () {
         // Production only: the daily accessibility run and local servers load every page from localhost and were 2,830 of 3,121 recorded views.
         if (location.hostname !== 'www.postheroic.world' && location.hostname !== 'postheroic.world') return;
+        // Automated browsers: in December 2026 a crawler loaded nearly every page on 11 days and made up most of the month's views.
+        if (navigator.webdriver || /bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent)) return;
         if (
           navigator.doNotTrack === '1' ||
           window.doNotTrack === '1' ||

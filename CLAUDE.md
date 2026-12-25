@@ -149,6 +149,20 @@ home page's structured data names (`getImage` in `index.astro`) was upscaled,
 and it carried the publisher badge from before the print check. After changing the cover, run
 `node scripts/make-og-book.mjs` and commit `public/og-book.jpg`.
 
+On 2026-12-24 Astro went to 7.5.3, `@astrojs/sitemap` 3.7.8 and `playwright-core`
+1.66.1. `npm audit` then reported advisories in `css-what` and `domutils`, reached
+only through `svgo`, which Astro bundles for SVG optimisation. `package.json`
+overrides `css-select` to ^7.0.0 and `css-what` to ^8.1.0 under `svgo`, which clears
+the audit. The build output is the same with and without the override: the eight
+pages that differ (the audio page and seven lore pages) also differ between two
+identical builds, because their content is ordered at random at build time. Drop
+the override once `svgo` depends on the fixed versions itself.
+
+`Analytics.astro` skips automated browsers (`navigator.webdriver` and crawler user
+agents). In December 2026 a crawler loaded nearly every page on 11 days and made up
+most of the month's 2,798 recorded views. Rows recorded before the filter are kept,
+so read December's counts with that in mind.
+
 TypeScript is deliberately held at 5.x. Version 7 is the Go rewrite, and
 `@astrojs/check` has not been verified against it here.
 
