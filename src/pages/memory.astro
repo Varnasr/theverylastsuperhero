@@ -18,6 +18,36 @@ const contributions = (await getCollection('memory', ({ data }) => !data.draft))
 // `memory-wall` on 25 August 2026 and it received nothing for four weeks: the
 // form was live at Netlify's end and unreachable at the reader's.
 const formLive = site.netlifyForms || site.formEndpoint.length > 0;
+const artworks = contributions.filter((c) => c.data.kind === 'artwork');
+const testimonies = contributions.filter((c) => c.data.kind === 'testimony');
+
+// Testimony has no picture, so its card shows the opening of the piece. It is
+// the contributor's own text, unedited, cut at a word near 220 characters.
+function opening(body: string | undefined): string {
+  const paras = (body ?? '')
+    .split(/\n\s*\n/)
+    .map((p) =>
+      p
+        .replace(/^>\s?/gm, '')
+        .replace(/^\s*(?:[-*+]|\d+\.)\s+/, '')
+        .replace(/\n\s*(?:[-*+]|\d+\.)\s+/g, ', ')
+        .replace(/[*_`#]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+    )
+    .filter((p) => p.length > 0);
+  // A first line that only introduces what follows ("Things I googled after
+  // reading this:") says nothing on its own, so keep reading until there is
+  // enough to go on.
+  let text = '';
+  for (const p of paras) {
+    text = text ? `${text} ${p}` : p;
+    if (text.length >= 120) break;
+  }
+  if (text.length <= 220) return text;
+  return text.slice(0, text.lastIndexOf(' ', 220)).replace(/[.,;:!?\s]+$/, '') + '…';
+}
+
 const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
 ---
 
@@ -46,37 +76,77 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric
             left empty on purpose.
           </p>
         ) : (
-          <div class="grid-auto">
-            {contributions.map((c) => (
-              <article class="card contribution">
-                <a class="contribution__cover" href={`/memory/${c.id}`} aria-label={c.data.title} />
-                {c.data.image && (
-                  <div class="card__media">
-                    <Image
-                      src={c.data.image}
-                      alt={c.data.imageAlt ?? ''}
-                      widths={[320, 480, 640]}
-                      sizes="(max-width: 40rem) 90vw, 20rem"
-                      loading="lazy"
-                    />
+          <>
+            {artworks.length > 0 && (
+              <section class="wall__group" aria-labelledby="wall-artwork">
+                <h3 class="wall__label" id="wall-artwork">Artwork</h3>
+            <div class="grid-auto">
+              {artworks.map((c) => (
+                <article class="card contribution">
+                  <a class="contribution__cover" href={`/memory/${c.id}`} aria-label={c.data.title} />
+                  {c.data.image && (
+                    <div class="card__media">
+                      <Image
+                        src={c.data.image}
+                        alt={c.data.imageAlt ?? ''}
+                        widths={[320, 480, 640]}
+                        sizes="(max-width: 40rem) 90vw, 20rem"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+                  <div class="card__body">
+                    <p class="eyebrow">{dateFmt.format(c.data.added)}</p>
+                    <h3 data-verbatim>
+                      <a href={`/memory/${c.id}`}>{c.data.title}</a>
+                    </h3>
+                    <p class="text-muted byline">
+                      {c.data.contributor}
+                      {c.data.age && `, ${c.data.age}`}
+                      {c.data.location && `, ${c.data.location}`}
+                    </p>
                   </div>
-                )}
-                <div class="card__body">
-                  <p class="eyebrow">
-                    {c.data.kind === 'artwork' ? 'Artwork' : 'Testimony'} ·{' '}
-                    {dateFmt.format(c.data.added)}
-                  </p>
-                  <h3 data-verbatim>
-                    <a href={`/memory/${c.id}`}>{c.data.title}</a>
-                  </h3>
-                  <p class="text-muted byline">
-                    {c.data.contributor}
-                    {c.data.location && `, ${c.data.location}`}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+                </article>
+              ))}
+            </div>
+              </section>
+            )}
+            {testimonies.length > 0 && (
+              <section class="wall__group" aria-labelledby="wall-testimony">
+                <h3 class="wall__label" id="wall-testimony">Testimony</h3>
+            <div class="grid-auto">
+              {testimonies.map((c) => (
+                <article class="card contribution">
+                  <a class="contribution__cover" href={`/memory/${c.id}`} aria-label={c.data.title} />
+                  {c.data.image && (
+                    <div class="card__media">
+                      <Image
+                        src={c.data.image}
+                        alt={c.data.imageAlt ?? ''}
+                        widths={[320, 480, 640]}
+                        sizes="(max-width: 40rem) 90vw, 20rem"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+                  <div class="card__body">
+                    <p class="eyebrow">{dateFmt.format(c.data.added)}</p>
+                    <h3 data-verbatim>
+                      <a href={`/memory/${c.id}`}>{c.data.title}</a>
+                    </h3>
+                    <p class="excerpt" data-verbatim>{opening(c.body)}</p>
+                    <p class="text-muted byline">
+                      {c.data.contributor}
+                      {c.data.age && `, ${c.data.age}`}
+                      {c.data.location && `, ${c.data.location}`}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+              </section>
+            )}
+          </>
         )
       }
     </section>
@@ -232,6 +302,29 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric
   .contribution:focus-within {
     outline: 2px solid var(--amber);
     outline-offset: 3px;
+  }
+
+  .wall__group + .wall__group {
+    margin-block-start: var(--space-xl);
+  }
+
+  .wall__label {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-block-end: var(--space-s);
+  }
+
+  .excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+    color: var(--text);
   }
 
   .page-head {
