@@ -3,7 +3,7 @@
 Shared engineering standard: @.claude/engineering-standards.md. It applies to all work in this repository. This file adds what is specific to the project, and wins where the two disagree.
 
 Companion site for *The Very Last Superhero*, at postheroic.world. Astro, static
-output, deployed on Netlify. 105 pages, 111 tracked images.
+output, deployed on Netlify. 112 pages, 118 tracked images.
 
 ## Commands
 
