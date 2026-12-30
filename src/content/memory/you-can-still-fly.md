@@ -9,3 +9,5 @@ added: 2026-12-30
 ---
 
 The Firebird across a night sky full of stars. A girl in a white dress stands underneath and holds one of its feathers up to it.
+
+> I drew the Firebird with its missing feather. The little girl found it. I wanted the bird to be able to fly even without it.

@@ -9,3 +9,5 @@ added: 2026-12-30
 ---
 
 Chandra the crow, with a tag on its leg, sits on a solar panel and stares at a glowing salt lamp. A drone hovers in the corner. The speech bubble says it is not spying.
+
+> Chandra is my favourite. He looks like he knows everything but won't tell you. Very suspicious behaviour for a bird.
